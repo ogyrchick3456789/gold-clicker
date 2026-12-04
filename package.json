@@ -1,0 +1,56 @@
+{
+  "name": "gold-clicker",
+  "version": "1.0.1",
+  "description": "Gold Clicker 3.0 - Windows desktop game",
+  "main": "main.js",
+  "author": "Gold Clicker",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.goldclicker.game",
+    "productName": "Gold Clicker 3.0",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "game/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gold Clicker 3.0"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "ogyrchick3456789",
+        "repo": "gold-clicker"
+      }
+    ]
+  }
+}
